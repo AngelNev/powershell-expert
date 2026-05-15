@@ -247,8 +247,16 @@ Publish-PSResource -Path './MyModule' -ApiKey $apiKey -WhatIf
 
 ### Install if Missing
 ```powershell
-function Ensure-Module {
-    param([string]$Name, [string]$MinVersion)
+# Note: 'Install' is an approved verb (Get-Verb). Avoid unapproved verbs
+# like 'Ensure' — they trigger warnings on module import.
+function Install-RequiredModule {
+    [CmdletBinding()]
+    param(
+        [Parameter(Mandatory)]
+        [string]$Name,
+
+        [string]$MinVersion
+    )
 
     $installed = Get-InstalledPSResource -Name $Name -ErrorAction SilentlyContinue
 
@@ -259,7 +267,7 @@ function Ensure-Module {
     Import-Module $Name
 }
 
-Ensure-Module -Name 'Az.Compute' -MinVersion '5.0.0'
+Install-RequiredModule -Name 'Az.Compute' -MinVersion '5.0.0'
 ```
 
 ### Bulk Install from List

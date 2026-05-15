@@ -1,6 +1,6 @@
 ---
 name: powershell-expert
-description: Develop PowerShell scripts, tools, modules, and GUIs following Microsoft best practices. Use when writing PowerShell code, creating Windows Forms/WPF interfaces, working with PowerShell Gallery modules, or needing cmdlet/module recommendations. Covers script development, parameter design, pipeline handling, error management, and GUI creation patterns. Verifies module availability and cmdlet syntax against live documentation when accuracy is critical.
+description: Write PowerShell scripts, modules, and Windows Forms/WPF GUIs following Microsoft best practices. Use for cmdlet/module recommendations, parameter design, pipeline patterns, and PowerShell Gallery (PSResourceGet) operations. Verifies modules and syntax against live docs when accuracy matters.
 ---
 
 # PowerShell Expert
@@ -8,6 +8,18 @@ description: Develop PowerShell scripts, tools, modules, and GUIs following Micr
 Develop production-quality PowerShell scripts, tools, and GUIs using Microsoft best practices and the PowerShell ecosystem.
 
 ## Quick Reference
+
+### PowerShell Version Targets
+
+Choose the `#Requires` version based on the features you use:
+
+| Target | When to use |
+|--------|-------------|
+| `#Requires -Version 5.1` | Windows-only scripts, broadest compatibility (Windows PowerShell) |
+| `#Requires -Version 7.0` | Cross-platform, ternary `?:`, `??`, parallel `ForEach-Object` |
+| `#Requires -Version 7.4` | PSResourceGet ships in-box, no manual install needed |
+
+PSResourceGet cmdlets (`Find-PSResource`, `Install-PSResource`, etc.) require PowerShell 7.4+ in-box or a manual install on older hosts. GUI examples (WinForms/WPF) require Windows.
 
 ### Script Structure
 ```powershell

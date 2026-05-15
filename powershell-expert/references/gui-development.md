@@ -199,17 +199,29 @@ $progressBar = New-Object System.Windows.Forms.ProgressBar -Property @{
 ### DataGridView
 ```powershell
 $dataGrid = New-Object System.Windows.Forms.DataGridView -Property @{
-    Location          = New-Object System.Drawing.Point(10, 10)
-    Size              = New-Object System.Drawing.Size(400, 200)
+    Location            = New-Object System.Drawing.Point(10, 10)
+    Size                = New-Object System.Drawing.Size(400, 200)
     AutoSizeColumnsMode = 'Fill'
-    ReadOnly          = $true
-    AllowUserToAddRows = $false
+    ReadOnly            = $true
+    AllowUserToAddRows  = $false
 }
 
-# Bind data
-$data = Get-Process | Select-Object Name, CPU, WorkingSet -First 10
-$dataGrid.DataSource = [System.Collections.ArrayList]@($data)
+# PSCustomObjects don't bind reliably to DataGridView.DataSource — use a DataTable.
+$table = New-Object System.Data.DataTable
+$null = $table.Columns.Add('Name', [string])
+$null = $table.Columns.Add('CPU', [double])
+$null = $table.Columns.Add('WorkingSet', [long])
+
+foreach ($p in Get-Process | Select-Object -First 10) {
+    $cpu = if ($null -ne $p.CPU) { [double]$p.CPU } else { 0.0 }
+    $null = $table.Rows.Add($p.Name, $cpu, [long]$p.WorkingSet)
+}
+
+$dataGrid.DataSource = $table
 ```
+
+> **Alternative**: For simple display without binding, add rows directly via
+> `$dataGrid.Rows.Add($value1, $value2, ...)` after defining columns.
 
 ---
 
